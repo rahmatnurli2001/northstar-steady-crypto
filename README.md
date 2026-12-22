@@ -8,10 +8,10 @@ MPPM(gamma = 10): steady risk-adjusted return over lottery variance.
 
 ## Strategy
 
-- Instruments: BTC/ETH/SOL Hyperliquid crypto perps only.
+- Instruments: BTC-USD, ETH-USD, SOL-USD crypto spot only (venue is cash-only: no shorts).
 - Signal: 1-hour return from Coinbase 5-minute candles (the venue serves no
-  quotes). Beyond ±0.15% the bot holds a small long or short; inside the band
-  it stays flat.
+  quotes). Above +0.15% it holds a small momentum long; below -0.8% a half-size
+  oversold dip-buy; otherwise a tiny 0.3% starter slice.
 - Sizing: target 1.5% of equity per symbol (4.5% gross max), moved in
   $450 slices per tick so fills accumulate gradually and no single order
   can dominate the tape.
