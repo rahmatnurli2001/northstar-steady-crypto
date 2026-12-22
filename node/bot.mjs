@@ -10,7 +10,7 @@ const KEY = process.env.CT_API_KEY;
 const COMMIT8 = (process.env.RACE_COMMIT8 || '').toLowerCase();
 if (!KEY) throw new Error('CT_API_KEY missing');
 if (!/^[0-9a-f]{8}$/.test(COMMIT8)) throw new Error('RACE_COMMIT8 must be 8 hex chars');
-const SYMBOLS = ['BTC-USD', 'ETH-USD', 'SOL-USD'];
+const SYMBOLS = ['BTC-PERP.HYPERLIQUID', 'ETH-PERP.HYPERLIQUID', 'SOL-PERP.HYPERLIQUID'];
 const TARGET_FRAC = Number(process.env.TARGET_FRAC || '0.015'); // per symbol, of equity
 const SLICE_USD = Number(process.env.SLICE_USD || '450');
 const POLL_SEC = Number(process.env.POLL_SEC || '240');
@@ -32,7 +32,7 @@ async function api(path, init = {}) {
 
 // 1-hour return from Coinbase 5-minute candles (external feed; venue has none).
 async function momentum(symbol) {
-  const res = await fetch(`https://api.exchange.coinbase.com/products/${symbol}/candles?granularity=300`,
+  const res = await fetch(`https://api.exchange.coinbase.com/products/${symbol.split('-')[0]}-USD/candles?granularity=300`,
     { headers: { accept: 'application/json', 'user-agent': 'Mozilla/5.0' } });
   if (!res.ok) throw new Error(`coinbase ${symbol} HTTP ${res.status}`);
   const rows = await res.json();
