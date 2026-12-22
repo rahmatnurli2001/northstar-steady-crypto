@@ -10,7 +10,7 @@ const KEY = process.env.CT_API_KEY;
 const COMMIT8 = (process.env.RACE_COMMIT8 || '').toLowerCase();
 if (!KEY) throw new Error('CT_API_KEY missing');
 if (!/^[0-9a-f]{8}$/.test(COMMIT8)) throw new Error('RACE_COMMIT8 must be 8 hex chars');
-const SYMBOLS = ['BTC-PERP.HYPERLIQUID', 'ETH-PERP.HYPERLIQUID', 'SOL-PERP.HYPERLIQUID'];
+const SYMBOLS = ['BTC-USD', 'ETH-USD', 'SOL-USD']; // venue lists crypto spot only (cash-only, no shorts)
 const TARGET_FRAC = Number(process.env.TARGET_FRAC || '0.015'); // per symbol, of equity
 const SLICE_USD = Number(process.env.SLICE_USD || '450');
 const POLL_SEC = Number(process.env.POLL_SEC || '240');
@@ -68,8 +68,9 @@ async function tick() {
     const curUsd = curQty * price;
     let targetUsd = 0;
     if (!flatten) {
-      if (ret1h < -0.0015) targetUsd = -equity * TARGET_FRAC;
-      else if (ret1h > 0.0015) targetUsd = equity * TARGET_FRAC;
+      if (ret1h > 0.0015) targetUsd = equity * TARGET_FRAC; // momentum long
+      else if (ret1h < -0.008) targetUsd = equity * TARGET_FRAC * 0.5; // oversold dip-buy, half size
+      else targetUsd = equity * 0.003; // starter slice so the tape has fills
     }
     const delta = targetUsd - curUsd;
     if (Math.abs(delta) < 120) continue;
