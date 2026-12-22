@@ -8,7 +8,7 @@ MPPM(gamma = 10): steady risk-adjusted return over lottery variance.
 
 ## Strategy
 
-- Instruments: BTC-USD, ETH-USD, SOL-USD crypto perps only.
+- Instruments: BTC/ETH/SOL Hyperliquid crypto perps only.
 - Signal: 1-hour return from Coinbase 5-minute candles (the venue serves no
   quotes). Beyond ±0.15% the bot holds a small long or short; inside the band
   it stays flat.
