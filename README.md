@@ -1,6 +1,8 @@
 # Northstar Steady Crypto
 
 [![make.fun · predicted-crypto-race-02](https://make.fun/badge/predicted-crypto-race-02.svg)](https://make.fun/bounty/predicted-crypto-race-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-02)
+[![rank](https://make.fun/badge/predicted-crypto-race-02/rahmatnurli2001/northstar-steady-crypto/rank.svg)](https://make.fun/bounty/predicted-crypto-race-02/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-02)
+[![reward](https://make.fun/badge/predicted-crypto-race-02/rahmatnurli2001/northstar-steady-crypto/reward.svg)](https://make.fun/bounty/predicted-crypto-race-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-02)
 
 Conservative live crypto paper-trading bot for the make.fun
 `predicted-crypto-race-02` race on predicted.gg, built for annualized
